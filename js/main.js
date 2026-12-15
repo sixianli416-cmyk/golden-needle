@@ -5,7 +5,9 @@
    HOW THIS FILE IS LOADED (at the bottom of index.html, learn.html, donate.html)
      1. js/jquery-4.1.0.min.js      the jQuery library
      2. js/bootstrap.bundle.min.js  Bootstrap's components (carousel, modal, tabs...)
-     3. js/main.js                  this file: all of our own code
+     3. js/main.js                  this file: page interactions
+     4. js/stitches.js              our second file: the needle cursor and the
+                                    embroidery hoop, drawn on <canvas>
 
    Everything runs inside the jQuery ready event, so the HTML is on the page
    before any element is selected. One file serves all three pages: each page
@@ -14,9 +16,12 @@
    CONTENTS
      0. Setup and helpers
      1. Every page ........ navbar shadow, back-to-top button, tooltips and
-                            popovers, "look closer" loupe on museum close-ups
+                            popovers, "look closer" loupe on museum close-ups,
+                            section labels that sew themselves in, silk sheen
+                            that follows the mouse across photos
      2. Home .............. slideshow Pause/Play button, numbers that count up,
-                            newsletter sign-up
+                            newsletter sign-up, the saying revealed line by
+                            line, a thread that sews itself across the page
      3. Learning Center ... reading progress bar, open a school from the URL,
                             "Name that school" quiz, timeline filter
      4. Donate ............ live gift summary, sliding fields, campaign progress
@@ -221,6 +226,48 @@ $(document).ready(function () {
     });
   }
 
+  /* ---------- 1e. Section labels sew their little line in as they scroll into view ---------- */
+  // CSS draws the line in front of each .eyebrow as running stitches; the class
+  // .is-sewn makes it grow stitch by stitch. Labels already on screen are sewn at once.
+  // (The slideshow's labels are sewn again with every slide, in 2a.)
+  $html.addClass('js-sew');
+
+  var sewLabels = function () {
+    $('.eyebrow').not('.is-sewn, .hero-carousel .eyebrow').each(function () {
+      var $label = $(this);
+      if ($label.is(':visible') && isInView($label, 40)) {
+        $label.addClass('is-sewn');
+      }
+    });
+  };
+  $window.on('scroll resize', sewLabels);
+  $(document).on('shown.bs.tab', sewLabels); // labels inside a tab appear without scrolling
+  sewLabels();
+
+  /* ---------- 1f. Silk sheen: light follows the mouse across photos marked data-sheen ---------- */
+  var $sheenPhotos = $('img[data-sheen]');
+
+  if (canHover && $sheenPhotos.length) {
+    $sheenPhotos.each(function () {
+      // Dynamic content: wrap the photo in a frame that carries the light
+      var $frame = $(this).wrap('<div class="silk-sheen"></div>').parent();
+      // A card's "stretched link" covers the whole card, so listen on the card (or figure)
+      var $area = $frame.closest('.card, figure');
+
+      $area
+        .on('mouseenter', function () { $frame.addClass('is-lit'); })
+        .on('mouseleave', function () { $frame.removeClass('is-lit'); })
+        .on('mousemove', function (event) {
+          // Dynamic styling: two CSS custom properties place the highlight under the pointer
+          var offset = $frame.offset();
+          $frame.css({
+            '--sheen-x': ((event.pageX - offset.left) / $frame.outerWidth()) * 100 + '%',
+            '--sheen-y': ((event.pageY - offset.top) / $frame.outerHeight()) * 100 + '%'
+          });
+        });
+    });
+  }
+
   /* ========================================================================
      2. HOME PAGE
      ======================================================================== */
@@ -280,6 +327,16 @@ $(document).ready(function () {
       heroPaused = !heroPaused;
       showHeroState();
       scheduleNextSlide();
+    });
+
+    // Each arriving slide sews its label line again (see 1e): remove the class,
+    // then add it back a moment later so the CSS transition plays from the start
+    $hero.find('.eyebrow').addClass('is-sewn');
+    $hero.on('slide.bs.carousel', function (event) {
+      var $label = $(event.relatedTarget).find('.eyebrow').removeClass('is-sewn');
+      window.setTimeout(function () {
+        $label.addClass('is-sewn');
+      }, 60);
     });
 
     showHeroState();
@@ -347,6 +404,42 @@ $(document).ready(function () {
       $nlForm[0].reset();
       $nlForm.removeClass('was-validated').stop(true, true).show();
       $nlThanks.stop(true, true).addClass('d-none');
+    });
+  }
+
+  /* ---------- 2d. The traditional saying appears one sentence at a time ---------- */
+  var $saying = $('.quote-band .quote-text');
+
+  if ($saying.length && !reduceMotion) {
+    var sentences = $saying.text().match(/[^.]+\./g) || [];
+
+    // Dynamic content: each sentence goes in its own span, and the thing being
+    // stitched (flower, bird, tiger) gets a span for a stitched underline
+    $saying.html($.map(sentences, function (sentence) {
+      return '<span class="saying-line">' +
+        sentence.trim().replace(/\b(flower|bird|tiger)\b/, '<span class="stitched-word">$1</span>') +
+        '</span>';
+    }).join(' '));
+
+    var $lines = $saying.find('.saying-line').css('opacity', 0.15); // faint until it scrolls into view
+
+    onceInView($saying, function () {
+      $lines.each(function (index) {
+        var $line = $(this);
+        // Effects: delay() + animate() bring the sentences in one after another
+        $line.delay(index * 700).animate({ opacity: 1 }, 700, function () {
+          $line.addClass('is-sewn'); // then its underline is sewn (CSS)
+        });
+      });
+    });
+  }
+
+  /* ---------- 2e. The thread above "Every master was once a beginner" sews itself ---------- */
+  var $divider = $('.thread-divider');
+
+  if ($divider.length) {
+    onceInView($divider, function () {
+      $divider.addClass('is-sewn'); // CSS reveals the stitches and gives the needle a tug
     });
   }
 
