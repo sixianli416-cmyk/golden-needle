@@ -6,6 +6,8 @@
      Indigo Ink  #1E2738   H 219° S 46%  B 22%   text and dark sections (split complement of 9°)
      Silk        #F5EFE4   H 39°  S 7%   B 96%   page ground and text on dark
    Only these three colors are used in the interface (sometimes with transparency).
+   The silks you sew with in the embroidery hoop (and the needle's thread) are
+   content colors, like the photographs.
 
    TYPE (one serif + one sans-serif, self-hosted, SIL Open Font License)
      Cormorant Garamond  : headings, numbers, quotes
@@ -18,6 +20,9 @@
      4. Shared parts     8. Bootstrap component overrides
                                               11. jQuery features (elements
                                                   added by js/main.js)
+                                              12. Needle and thread: the
+                                                  creative layer (cursor, hoop,
+                                                  stitched lines)
    ========================================================================== */
 
 /* 1. FONTS ---------------------------------------------------------------- */
@@ -1788,4 +1793,374 @@ button:focus-visible,
   .reading-progress,
   .loupe,
   .loupe-badge { display: none !important; }
+}
+
+/* 12. NEEDLE AND THREAD --------------------------------------------------------
+   The creative layer of this version: everything is sewn. js/stitches.js draws
+   the needle cursor and the embroidery hoop on <canvas>; js/main.js switches the
+   stitched lines on (.js-sew, .is-sewn) as they scroll into view.
+   ------------------------------------------------------------------------- */
+
+/* 12a. Needle cursor (every page, mouse or trackpad only) */
+.needle-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2000;
+  pointer-events: none;
+}
+/* the system pointer is hidden only while the needle is drawn (js adds .has-needle) */
+.has-needle,
+.has-needle * { cursor: none !important; }
+/* text fields keep the I-beam, so typing stays easy */
+.has-needle input[type="text"],
+.has-needle input[type="email"],
+.has-needle input[type="number"],
+.has-needle input[type="search"],
+.has-needle input[type="tel"],
+.has-needle input[type="url"],
+.has-needle input[type="password"],
+.has-needle textarea,
+.has-needle [contenteditable="true"] { cursor: text !important; }
+
+/* the on/off switch in the footer */
+.cursor-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0;
+  border: 0;
+  font-size: 0.82rem;
+  color: rgba(var(--silk-rgb), 0.72);
+  background: none;
+}
+.cursor-toggle::after {
+  content: "";
+  flex: none;
+  width: 1.9rem;
+  height: 1rem;
+  border-radius: 999px;
+  background-color: rgba(var(--silk-rgb), 0.25);
+  background-image: radial-gradient(circle, var(--silk) 0.3rem, transparent 0.32rem);
+  background-size: 1rem 1rem;
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  transition: background-color 0.2s ease, background-position 0.2s ease;
+}
+.cursor-toggle[aria-pressed="true"]::after {
+  background-color: var(--cinnabar);
+  background-position: 0.9rem 0;
+}
+.cursor-toggle:hover { color: var(--silk); }
+/* keep the footer's last row clear of the back-to-top button in the corner */
+.footer-bottom { padding-right: 3.75rem; }
+
+/* 12b. Section labels: the little line becomes running stitches, sewn in step by step */
+.section-ink .eyebrow,
+.hero-carousel .eyebrow,
+.campaign-card .eyebrow { --stitch: var(--cinnabar); }
+.js-sew .eyebrow::before {
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--stitch, currentColor) 0 5px, transparent 5px 8px);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.8s steps(4, end); /* 4 jumps of 8px: one stitch at a time */
+}
+.js-sew .eyebrow.is-sewn::before { transform: scaleX(1); }
+
+/* 12c. The four school cards: a seam is sewn around the card on hover */
+@property --seam {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.school-card::after {
+  content: "";
+  position: absolute;
+  inset: 0.55rem;
+  border: 1.5px dashed rgba(var(--cinnabar-rgb), 0.6);
+  border-radius: 0.15rem;
+  pointer-events: none;
+  -webkit-mask: conic-gradient(from 0deg, #000 var(--seam), transparent 0);
+  mask: conic-gradient(from 0deg, #000 var(--seam), transparent 0);
+  transition: --seam 0.9s ease;
+}
+.school-card:hover::after { --seam: 360deg; }
+
+/* 12d. Silk sheen: a soft highlight follows the mouse across photos (js/main.js 1f) */
+.silk-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.silk-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--sheen-x, 30%) var(--sheen-y, 25%),
+    rgba(255, 249, 232, 0.5), rgba(255, 249, 232, 0.14) 30%, transparent 60%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.silk-sheen.is-lit::after { opacity: 1; } /* js adds .is-lit while the mouse is over the card or figure */
+.help-card .silk-sheen { border-radius: 0.2rem 0.2rem 0 0; }
+
+/* 12e. The saying: each subject gets a stitched underline once its sentence appears */
+.stitched-word {
+  padding-bottom: 0.1em;
+  background-image: repeating-linear-gradient(90deg, var(--cinnabar) 0 7px, transparent 7px 11px);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 3px;
+  transition: background-size 1s steps(9, end);
+}
+.is-sewn .stitched-word { background-size: 100% 3px; }
+
+/* 12f. The thread divider above the closing call to action sews itself, then the needle tugs */
+.js-sew .thread-reveal {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2s cubic-bezier(0.45, 0, 0.25, 1);
+}
+.js-sew .thread-divider.is-sewn .thread-reveal { stroke-dashoffset: 0; }
+.js-sew .thread-divider.is-sewn .thread-needle { animation: needle-tug 0.8s ease-in-out 1.9s 1; }
+@keyframes needle-tug {
+  0%, 100% { transform: translate(0, 0); }
+  45% { transform: translate(8px, -1.5px); }
+}
+
+/* 12g. "Your turn" embroidery hoop (Learning Center, js/stitches.js section 2) */
+.try-stitch {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--cinnabar);
+}
+.try-stitch:empty { display: none; }
+.try-title { margin-bottom: 0.5rem; }
+.try-intro { color: var(--muted); }
+.stitch-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+.stitch-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  color: var(--ink);
+  background-color: transparent;
+  text-align: left;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.stitch-choice:hover { border-color: var(--ink); }
+.stitch-choice.is-active {
+  color: var(--silk);
+  background-color: var(--ink);
+  border-color: var(--ink);
+}
+.stitch-choice-name {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  white-space: nowrap;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.stitch-choice-note {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.stitch-tip {
+  min-height: 4.6em;
+  margin: 1rem 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.stitch-tip strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.silk-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+.picker-label {
+  margin-right: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.silk-swatch {
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--silk-color);
+  background-image:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.4), transparent 55%),
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.28) 0 1.5px, transparent 1.5px 3.5px);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.15), 0 1px 2px rgba(var(--ink-rgb), 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.silk-swatch:hover { transform: scale(1.08); }
+.silk-swatch.is-active { box-shadow: 0 0 0 2px var(--silk), 0 0 0 3.5px var(--ink); }
+.stitch-count {
+  margin: 1.25rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.stitch-count strong {
+  margin-right: 0.3rem;
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.hoop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.hoop-actions .btn {
+  --bs-btn-padding-x: 1.1rem;
+  --bs-btn-padding-y: 0.6rem;
+  --bs-btn-font-size: 0.72rem;
+}
+
+/* the hoop: a wooden ring (two rings with a seam between) and a brass screw */
+.hoop {
+  position: relative;
+  width: min(100%, 27rem);
+  aspect-ratio: 1;
+  margin: 1rem auto 0;
+  padding: 0.95rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.35), transparent 50%),
+    radial-gradient(circle closest-side,
+      #8e5f34 calc(100% - 0.95rem), #d6a877 calc(100% - 0.8rem), #bd8a57 calc(100% - 0.56rem),
+      #6d4523 calc(100% - 0.5rem), #6d4523 calc(100% - 0.45rem), #cf9d69 calc(100% - 0.38rem),
+      #a87444 calc(100% - 0.12rem), #77502a 100%);
+  box-shadow: 0 1.25rem 2.5rem rgba(var(--ink-rgb), 0.28), 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+.hoop::after {
+  content: "";
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  width: 3rem;
+  height: 1.4rem;
+  transform: translateX(-50%);
+  border-radius: 0.35rem;
+  background:
+    radial-gradient(circle, #fff1c4 0 0.16rem, #8f6d24 0.2rem 0.34rem, transparent 0.36rem),
+    linear-gradient(180deg, #ecd394, #b8913f 55%, #8c6a28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0.2rem 0.45rem rgba(0, 0, 0, 0.3);
+}
+.hoop-fabric {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #F7EFE1;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.hoop-fabric::after { /* the inner ring's shadow on the silk */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.2), inset 0 0.35rem 0.9rem rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+.hoop-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none; /* a finger sews instead of scrolling */
+}
+.hoop-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-style: italic;
+  color: rgba(var(--ink-rgb), 0.45);
+  pointer-events: none;
+}
+
+/* 12h. Donate: the campaign bar is a row of stitches over faint pencil marks,
+   with a needle at its end (the bar's width is animated by js/main.js) */
+.campaign-card .progress {
+  --bs-progress-height: 1.1rem;
+  --bs-progress-bg: rgba(var(--silk-rgb), 0.08);
+  overflow: visible;
+  padding: 0.2rem 0.3rem;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3e%3cline x1='3' y1='5' x2='11' y2='5' stroke='%23F5EFE4' stroke-opacity='.3' stroke-width='1' stroke-dasharray='1.4 1.6'/%3e%3c/svg%3e");
+  background-repeat: repeat-x;
+  background-position: left center;
+  background-size: 14px 100%;
+  background-origin: content-box;
+}
+.campaign-card .progress-bar {
+  position: relative;
+  overflow: visible;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3e%3cline x1='3.3' y1='5.7' x2='11.3' y2='5.7' stroke='%23000' stroke-opacity='.35' stroke-width='3.4' stroke-linecap='round'/%3e%3cline x1='3' y1='5' x2='11' y2='5' stroke='%23B23A26' stroke-width='3.2' stroke-linecap='round'/%3e%3cline x1='4' y1='4.3' x2='10' y2='4.3' stroke='%23F2A28E' stroke-width='.9' stroke-linecap='round'/%3e%3c/svg%3e");
+  background-repeat: repeat-x;
+  background-position: left center;
+  background-size: 14px 100%;
+}
+.campaign-card .progress-bar::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -1.85rem;
+  width: 2.3rem;
+  height: 0.75rem;
+  transform: translateY(-50%) rotate(-6deg);
+  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 12'%3e%3cdefs%3e%3clinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3e%3cstop offset='0' stop-color='%23a9b0ba'/%3e%3cstop offset='.35' stop-color='%23ffffff'/%3e%3cstop offset='1' stop-color='%23737c88'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath d='M2 6c0-1.7 1.2-2.6 2.8-2.6H31L45 6 31 8.6H4.8C3.2 8.6 2 7.7 2 6z' fill='url(%23s)' stroke='%231E2738' stroke-width='.6'/%3e%3crect x='5' y='5.3' width='7' height='1.4' rx='.7' fill='%231E2738'/%3e%3c/svg%3e") no-repeat center / contain;
+}
+
+/* 12i. Print and reduced motion */
+@media print {
+  .needle-cursor,
+  .cursor-toggle { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js-sew .eyebrow::before { transform: none; transition: none; }
+  .school-card::after,
+  .silk-sheen::after,
+  .stitched-word,
+  .stitch-choice,
+  .silk-swatch,
+  .cursor-toggle::after { transition: none; }
+  .js-sew .thread-reveal { stroke-dashoffset: 0; transition: none; }
+  .js-sew .thread-divider.is-sewn .thread-needle { animation: none; }
 }
