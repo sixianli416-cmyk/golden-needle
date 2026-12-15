@@ -17,7 +17,10 @@
   Spinner, Toast, Close button.
   jQuery features (js/main.js): live gift summary that highlights the matching
   tier, fields that slide open, animated campaign progress that grows after a
-  demo gift, thank-you toast, back-to-top button.
+  demo gift (drawn as a row of stitches with a needle at the end), thank-you
+  toast, back-to-top button, section labels that sew themselves in, silk sheen
+  on the robe photo.
+  js/stitches.js: the threaded-needle mouse pointer.
   Layout: Bootstrap grid (.container, .row, .col-*), form + sticky sidebar on desktop.
 -->
 <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
@@ -61,7 +64,7 @@
         </div>
         <div class="col-lg-6">
           <figure class="figure-frame">
-            <img src="images/donate-unfinished-robe.jpg" width="1200" height="800"
+            <img src="images/donate-unfinished-robe.jpg" data-sheen width="1200" height="800"
                  alt="Two embroidered dragon roundels above a border of waves and slanting stripes on dark silk; the robe was never finished.">
             <figcaption><strong>Unfinished robe,</strong> Qing dynasty, 1800–1825. Someone stopped stitching here and never came back to it. Help today’s apprentices finish their work. Cleveland Museum of Art, CC0.</figcaption>
           </figure>
@@ -283,9 +286,12 @@
 <!-- ===== Scripts (the order matters) =====
      1. jQuery library: self-hosted, like Bootstrap; must load before any jQuery code
      2. Bootstrap's JavaScript: carousel, modal, tabs, tooltips and other components
-     3. Our custom jQuery code, kept in its own file -->
+     3. Our custom jQuery code, in two files of its own:
+        main.js     page interactions
+        stitches.js the needle-and-thread cursor and the embroidery hoop (canvas) -->
 <script src="js/jquery-4.1.0.min.js"></script>
 <script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/main.js"></script>
+<script src="js/stitches.js"></script>
 </body>
 </html>

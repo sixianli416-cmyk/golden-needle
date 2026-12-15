@@ -16,7 +16,10 @@
   Badge, Modal, Buttons, Forms (inside the modal).
   jQuery features (js/main.js): slideshow autoplay with a Pause/Play button,
   numbers that count up, "look closer" loupe on the crane photo, newsletter
-  thank-you message, back-to-top button.
+  thank-you message, back-to-top button, section labels that sew themselves in,
+  silk sheen on the card photos, the saying revealed line by line, a thread that
+  sews itself above the closing call to action.
+  js/stitches.js: the mouse pointer is a threaded needle (on every page).
   Layout: Bootstrap grid (.container, .row, .col-*) in every section.
 -->
 <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
@@ -301,7 +304,7 @@
       <div class="row row-cols-1 row-cols-md-3 g-4">
         <div class="col">
           <article class="card help-card h-100">
-            <img class="card-img-top" src="images/card-apprenticeship.jpg" width="800" height="600" loading="lazy"
+            <img class="card-img-top" data-sheen src="images/card-apprenticeship.jpg" width="800" height="600" loading="lazy"
                  alt="Embroidered pink and red peonies with gold-thread scrolls on brown silk.">
             <div class="card-body">
               <span class="badge badge-cinnabar">Most needed</span>
@@ -317,7 +320,7 @@
         </div>
         <div class="col">
           <article class="card help-card h-100">
-            <img class="card-img-top" src="images/card-archive.jpg" width="800" height="600" loading="lazy"
+            <img class="card-img-top" data-sheen src="images/card-archive.jpg" width="800" height="600" loading="lazy"
                  alt="Embroidered golden qilin, a mythical beast, standing on waves under blue clouds.">
             <div class="card-body">
               <span class="badge badge-thread">Free to watch</span>
@@ -333,7 +336,7 @@
         </div>
         <div class="col">
           <article class="card help-card h-100">
-            <img class="card-img-top" src="images/card-workshop.jpg" width="800" height="600" loading="lazy"
+            <img class="card-img-top" data-sheen src="images/card-workshop.jpg" width="800" height="600" loading="lazy"
                  alt="Embroidered pink flower medallion framed by blue scrolls and fretwork on pale gold silk.">
             <div class="card-body">
               <span class="badge badge-thread">New York</span>
@@ -367,7 +370,20 @@
   <!-- ===== Call to action (opens the Bootstrap Modal) ===== -->
   <section class="section text-center" aria-labelledby="cta-title">
     <div class="container">
-      <svg class="thread-divider" viewBox="0 0 420 40" aria-hidden="true" focusable="false"><path d="M4 22c40-26 80 22 128 2s90-24 132-2 60 10 92 0" fill="none" stroke="#B23A26" stroke-width="2" stroke-linecap="round" stroke-dasharray="9 7"/><path d="M355.6 20.4 417 9.5 356.4 23.6a1.6 1.6 0 0 1-.8-3.2z" fill="#1E2738"/><path d="M359.5 21.3 365 20.3" stroke="#F5EFE4" stroke-width="0.9" stroke-linecap="round"/></svg>
+      <!-- jQuery adds .is-sewn when this scrolls into view: CSS reveals the stitches
+           through the mask, left to right, and the needle gives a little tug -->
+      <svg class="thread-divider" viewBox="0 0 420 40" aria-hidden="true" focusable="false">
+        <defs>
+          <mask id="threadReveal" maskUnits="userSpaceOnUse" x="0" y="0" width="420" height="40">
+            <path class="thread-reveal" d="M4 22c40-26 80 22 128 2s90-24 132-2 60 10 92 0" fill="none" stroke="#fff" stroke-width="8" pathLength="1"/>
+          </mask>
+        </defs>
+        <path d="M4 22c40-26 80 22 128 2s90-24 132-2 60 10 92 0" fill="none" stroke="#B23A26" stroke-width="2" stroke-linecap="round" stroke-dasharray="9 7" mask="url(#threadReveal)"/>
+        <g class="thread-needle">
+          <path d="M355.6 20.4 417 9.5 356.4 23.6a1.6 1.6 0 0 1-.8-3.2z" fill="#1E2738"/>
+          <path d="M359.5 21.3 365 20.3" stroke="#F5EFE4" stroke-width="0.9" stroke-linecap="round"/>
+        </g>
+      </svg>
       <div class="row justify-content-center">
         <div class="col-lg-8 col-xl-7">
           <h2 id="cta-title">Every master was once a beginner.</h2>
@@ -453,9 +469,12 @@
 <!-- ===== Scripts (the order matters) =====
      1. jQuery library: self-hosted, like Bootstrap; must load before any jQuery code
      2. Bootstrap's JavaScript: carousel, modal, tabs, tooltips and other components
-     3. Our custom jQuery code, kept in its own file -->
+     3. Our custom jQuery code, in two files of its own:
+        main.js     page interactions
+        stitches.js the needle-and-thread cursor and the embroidery hoop (canvas) -->
 <script src="js/jquery-4.1.0.min.js"></script>
 <script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/main.js"></script>
+<script src="js/stitches.js"></script>
 </body>
 </html>

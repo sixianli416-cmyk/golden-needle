@@ -15,7 +15,10 @@
   Bootstrap components used here: Navbar (shared), Breadcrumb, Navs & tabs (pills),
   Accordion, List group, Scrollspy, Tooltips, Popover.
   jQuery features (js/main.js): reading progress bar, "Name that school" quiz,
-  timeline filter, "look closer" loupe on the stitch close-ups, back-to-top button.
+  timeline filter, "look closer" loupe on the stitch close-ups, back-to-top button,
+  section labels that sew themselves in, silk sheen on the banner photo.
+  js/stitches.js: "Your turn" embroidery hoop where visitors sew on silk, and the
+  threaded-needle mouse pointer.
   Layout: Bootstrap grid (.container, .row, .col-*) with a sticky sidebar on desktop.
 -->
 <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
@@ -65,7 +68,7 @@
 
   <div class="container">
     <figure class="figure-frame learn-banner mb-5">
-      <img src="images/learn-header.jpg" width="1600" height="686"
+      <img src="images/learn-header.jpg" data-sheen width="1600" height="686"
            alt="Embroidered table cover: a round medallion with a pavilion above waves and a crane, surrounded by flowers on golden-yellow silk.">
       <figcaption>Table cover (detail), China, late 1800s. Cleveland Museum of Art, CC0.</figcaption>
     </figure>
@@ -389,6 +392,10 @@
                <strong>Random stitch, or luanzhen</strong> (Su): crisscrossing layers of stitches, developed in the 1930s for a look like oil painting.<br>
                <strong>Seed stitch, or da zi</strong>: tiny knots packed together to build texture, like the heart of a flower.</p>
           </div>
+
+          <!-- "Your turn" embroidery hoop: an empty box that jQuery fills; visitors then
+               sew on its canvas (js/stitches.js, section 2) -->
+          <div id="tryStitch" class="try-stitch"></div>
         </section>
 
         <!-- ===== 4. Timeline: Bootstrap List group ===== -->
@@ -559,9 +566,12 @@
 <!-- ===== Scripts (the order matters) =====
      1. jQuery library: self-hosted, like Bootstrap; must load before any jQuery code
      2. Bootstrap's JavaScript: carousel, modal, tabs, tooltips and other components
-     3. Our custom jQuery code, kept in its own file -->
+     3. Our custom jQuery code, in two files of its own:
+        main.js     page interactions
+        stitches.js the needle-and-thread cursor and the embroidery hoop (canvas) -->
 <script src="js/jquery-4.1.0.min.js"></script>
 <script src="js/bootstrap.bundle.min.js"></script>
 <script src="js/main.js"></script>
+<script src="js/stitches.js"></script>
 </body>
 </html>
