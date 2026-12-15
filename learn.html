@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning Center | Golden Needle</title>
+  <meta name="description" content="A short guide to Chinese embroidery as intangible cultural heritage: the four great schools, a stitch glossary with museum close-ups, and a timeline.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#toc" data-bs-root-margin="0px 0px -45%">
+<!--
+  LEARNING CENTER
+  Bootstrap components used here: Navbar (shared), Breadcrumb, Navs & tabs (pills),
+  Accordion, List group, Scrollspy, Tooltips, Popover.
+  jQuery features (js/main.js): reading progress bar, "Name that school" quiz,
+  timeline filter, "look closer" loupe on the stitch close-ups, back-to-top button.
+  Layout: Bootstrap grid (.container, .row, .col-*) with a sticky sidebar on desktop.
+-->
+<a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+<!-- ===== Navigation (same Bootstrap navbar on all pages) ===== -->
+<nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <svg class="brand-seal" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="6" fill="#B23A26"/><path d="M5.5 28.5c5.5-7 11.5 3.5 17-3.6" fill="none" stroke="#F5EFE4" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="3 2.7"/><path d="M21.4 23.9 34 8 23.5 25.2a1.3 1.3 0 0 1-2.1-1.3z" fill="#F5EFE4"/><path d="M22.9 23.3 24.4 21.3" stroke="#B23A26" stroke-width="0.8" stroke-linecap="round"/></svg>
+      Golden Needle
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="learn.html">Learning Center</a></li>
+        <li class="nav-item"><a class="nav-link nav-cta" href="donate.html">Donate</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- ===== Page header ===== -->
+  <header class="page-header">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Learning Center</li>
+        </ol>
+      </nav>
+      <div class="row g-4 align-items-end">
+        <div class="col-lg-7">
+          <p class="eyebrow">Learning Center</p>
+          <h1 class="mb-0">How to read Chinese embroidery</h1>
+        </div>
+        <div class="col-lg-5">
+          <p class="lead mb-0">Where the craft comes from, how its stitches work, and why it needs new hands. A ten-minute guide.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <figure class="figure-frame learn-banner mb-5">
+      <img src="images/learn-header.jpg" width="1600" height="686"
+           alt="Embroidered table cover: a round medallion with a pavilion above waves and a crane, surrounded by flowers on golden-yellow silk.">
+      <figcaption>Table cover (detail), China, late 1800s. Cleveland Museum of Art, CC0.</figcaption>
+    </figure>
+
+    <div class="row g-4 g-lg-5">
+      <!-- Sidebar: Bootstrap List group driven by Scrollspy (desktop only) -->
+      <aside class="col-lg-3 d-none d-lg-block">
+        <nav id="toc" class="toc" aria-label="On this page">
+          <p class="toc-title">On this page</p>
+          <div class="list-group">
+            <a class="list-group-item list-group-item-action" href="#intangible">What makes it intangible?</a>
+            <a class="list-group-item list-group-item-action" href="#schools">The four great schools</a>
+            <a class="list-group-item list-group-item-action" href="#stitches">Stitch glossary</a>
+            <a class="list-group-item list-group-item-action" href="#timeline">A short timeline</a>
+            <a class="list-group-item list-group-item-action" href="#risk">Why it’s at risk</a>
+          </div>
+        </nav>
+      </aside>
+
+      <div class="col-lg-9 col-xl-8 offset-xl-1">
+        <!-- Mobile: simple jump links instead of the sidebar -->
+        <nav class="mobile-jump d-lg-none" aria-label="Jump to a section">
+          <a href="#intangible">Intangible?</a>
+          <a href="#schools">Four schools</a>
+          <a href="#stitches">Stitches</a>
+          <a href="#timeline">Timeline</a>
+          <a href="#risk">At risk</a>
+        </nav>
+
+        <!-- ===== 1. Intangible heritage ===== -->
+        <section id="intangible" class="learn-section prose" aria-labelledby="intangible-title">
+          <p class="eyebrow">Start here</p>
+          <h2 id="intangible-title">What makes it “intangible”?</h2>
+          <p class="lead">In 2003, UNESCO adopted a convention to protect intangible cultural heritage: the living practices, knowledge and skills that communities pass from one generation to the next.</p>
+          <p>Traditional craftsmanship is one of the convention’s five domains, alongside oral traditions, performing arts, social practices and rituals, and knowledge about nature. China ratified the convention in 2004 and began building its own national heritage lists. The first, issued in 2006, included the four great embroideries.</p>
+          <p>The idea is simple. A museum can preserve a finished robe, but only people can preserve how to make one: how to split a silk thread, which way a stitch should lie, how to blend many shades into a single leaf. That knowledge travels from teacher to student, hand to hand. An old Chinese idiom calls this “passing on the golden needle.”</p>
+        </section>
+
+        <!-- ===== 2. Four schools: Bootstrap Navs & tabs (pills) ===== -->
+        <section id="schools" class="learn-section" aria-labelledby="schools-title">
+          <p class="eyebrow">Regional styles</p>
+          <h2 id="schools-title">The four great schools</h2>
+          <div class="prose">
+            <p>Embroidery is practiced all over China, from Miao villages in Guizhou to Li communities on Hainan Island. Four regional schools, though, became famous across the country and abroad. All four were added to China’s national list of intangible cultural heritage in 2006.</p>
+          </div>
+          <a tabindex="0" class="btn pronounce" role="button" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-placement="top"
+             data-bs-title="Say it like this"
+             data-bs-content="Su sounds like “soo.” Xiang sounds like “shyahng.” Yue sounds like “yweh.” Shu sounds like “shoo.”">How do you say these?</a>
+
+          <ul class="nav nav-pills school-tabs" id="schoolTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="su-tab" data-bs-toggle="pill" data-bs-target="#su" type="button" role="tab" aria-controls="su" aria-selected="true">
+                <span class="tab-name">Su</span><span class="tab-place">Jiangsu</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="xiang-tab" data-bs-toggle="pill" data-bs-target="#xiang" type="button" role="tab" aria-controls="xiang" aria-selected="false">
+                <span class="tab-name">Xiang</span><span class="tab-place">Hunan</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="yue-tab" data-bs-toggle="pill" data-bs-target="#yue" type="button" role="tab" aria-controls="yue" aria-selected="false">
+                <span class="tab-name">Yue</span><span class="tab-place">Guangdong</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="shu-tab" data-bs-toggle="pill" data-bs-target="#shu" type="button" role="tab" aria-controls="shu" aria-selected="false">
+                <span class="tab-name">Shu</span><span class="tab-place">Sichuan</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content" id="schoolTabsContent">
+            <!-- Su -->
+            <div class="tab-pane fade show active" id="su" role="tabpanel" aria-labelledby="su-tab" tabindex="0">
+              <div class="row g-4">
+                <div class="col-md-7 prose">
+                  <h3>Su embroidery</h3>
+                  <p>Su embroidery comes from Suzhou and the towns around it in Jiangsu Province, and its history reaches back more than 2,000 years. It is prized for elegant color, a wide range of stitches and extraordinary fineness: an embroiderer may split one silk thread into as many as sixteen finer strands to shade a petal or a cat’s fur.</p>
+                  <p>Its showpiece is double-sided embroidery, worked on sheer silk so that both faces look finished. In the early 1900s the Suzhou embroiderer Shen Shou (1874–1921) pushed the school toward realism with her <span class="term" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Fangzhen xiu: Shen Shou’s realistic style, which borrowed light and shadow from Western painting.">simulation embroidery</span>. One of her embroidered portraits won a top prize at the 1915 Panama-Pacific International Exposition in San Francisco.</p>
+                </div>
+                <div class="col-md-5">
+                  <div class="glance">
+                    <h4 class="h3">At a glance</h4>
+                    <dl>
+                      <dt>Home</dt><dd>Suzhou, Jiangsu Province</dd>
+                      <dt>Character</dt><dd>Elegant, painterly, softly shaded</dd>
+                      <dt>Signature</dt><dd>Double-sided embroidery</dd>
+                      <dt>Favorite subjects</dt><dd>Cats, goldfish, flowers and landscapes</dd>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Xiang -->
+            <div class="tab-pane fade" id="xiang" role="tabpanel" aria-labelledby="xiang-tab" tabindex="0">
+              <div class="row g-4">
+                <div class="col-md-7 prose">
+                  <h3>Xiang embroidery</h3>
+                  <p>Xiang embroidery centers on Changsha, the capital of Hunan Province. Its roots run deep: about forty embroidered pieces excavated in 1972 from the Western Han tombs at <span class="term" tabindex="0" data-bs-toggle="tooltip" data-bs-title="A Western Han burial site in Changsha, Hunan, famous for its remarkably well-preserved silks.">Mawangdui</span>, in Changsha, show how accomplished local needlework already was more than two thousand years ago.</p>
+                  <p>Xiang embroiderers are known for bold contrast and lifelike animals. In the 1950s the embroiderer Yu Zhenhui developed <span class="term" tabindex="0" data-bs-toggle="tooltip" data-bs-title="A “fluffy” stitch that lifts the silk on one side so it looks like fur.">pengmao</span>, which is why a Xiang tiger can look ready to leap. If the signature animal of Su embroidery is the cat, Xiang’s is the tiger.</p>
+                </div>
+                <div class="col-md-5">
+                  <div class="glance">
+                    <h4 class="h3">At a glance</h4>
+                    <dl>
+                      <dt>Home</dt><dd>Changsha, Hunan Province</dd>
+                      <dt>Character</dt><dd>Bold, lifelike, strong contrast</dd>
+                      <dt>Signature</dt><dd>Pengmao, the “fluffy” stitch</dd>
+                      <dt>Favorite subjects</dt><dd>Tigers and lions</dd>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Yue -->
+            <div class="tab-pane fade" id="yue" role="tabpanel" aria-labelledby="yue-tab" tabindex="0">
+              <div class="row g-4">
+                <div class="col-md-7 prose">
+                  <h3>Yue embroidery</h3>
+                  <p>Yue, or Cantonese, embroidery is the umbrella name for two Guangdong traditions: Guangzhou embroidery and Chaozhou embroidery. Its compositions are full and festive, packed with phoenixes, peonies and flocks of birds in bright, contrasting color. In the 1800s many of its embroiderers were men working in Guangzhou workshops.</p>
+                  <p>Yue workshops have always experimented with materials. Early artisans twisted peacock feathers into thread and used horsehair to outline their designs, and Guangdong embroiderers built glittering relief from <span class="term" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Couching: laying a thread on the surface and tacking it down with tiny stitches.">couched</span> gold thread. Guangzhou’s port carried the style around the world: embroidered silk shawls sailed by way of Manila to Mexico and Peru.</p>
+                </div>
+                <div class="col-md-5">
+                  <div class="glance">
+                    <h4 class="h3">At a glance</h4>
+                    <dl>
+                      <dt>Home</dt><dd>Guangzhou and Chaozhou, Guangdong Province</dd>
+                      <dt>Character</dt><dd>Dense, bright, festive</dd>
+                      <dt>Signature</dt><dd>Couched gold and peacock-feather thread</dd>
+                      <dt>Favorite subjects</dt><dd>Phoenixes, peonies and a hundred birds</dd>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Shu -->
+            <div class="tab-pane fade" id="shu" role="tabpanel" aria-labelledby="shu-tab" tabindex="0">
+              <div class="row g-4">
+                <div class="col-md-7 prose">
+                  <h3>Shu embroidery</h3>
+                  <p>Shu embroidery, also called Chuan embroidery, comes from Chengdu in Sichuan Province. It flourished early: by the Song dynasty (960–1279) it was among the most admired embroidery in China, and by the middle of the Qing dynasty it had grown into a local industry.</p>
+                  <p>Shu embroidery is disciplined. Surfaces are smooth and even, edges are crisp, and colors are bright but precise. Tradition records 122 stitches in 12 families. Today its most famous local subject is the giant panda.</p>
+                </div>
+                <div class="col-md-5">
+                  <div class="glance">
+                    <h4 class="h3">At a glance</h4>
+                    <dl>
+                      <dt>Home</dt><dd>Chengdu, Sichuan Province</dd>
+                      <dt>Character</dt><dd>Smooth, even, crisp</dd>
+                      <dt>Signature</dt><dd>122 stitches in 12 families</dd>
+                      <dt>Favorite subjects</dt><dd>Pandas, carp, lotus and hibiscus</dd>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- "Name that school" quiz: this empty box is filled by jQuery (js/main.js, section 3c) -->
+          <div id="schoolQuiz" class="school-quiz"></div>
+        </section>
+
+        <!-- ===== 3. Stitch glossary: Bootstrap Accordion ===== -->
+        <section id="stitches" class="learn-section" aria-labelledby="stitches-title">
+          <p class="eyebrow">Look closer</p>
+          <h2 id="stitches-title">Stitch glossary</h2>
+          <div class="prose">
+            <p>Open each entry to see a real detail from the Cleveland Museum of Art’s collection, enlarged so you can follow the thread. Three of them come from embroidered <span class="term" tabindex="0" data-bs-toggle="tooltip" data-bs-title="An embroidered square worn on an official’s robe in the Ming and Qing dynasties: birds for civil officials, animals for military officers.">rank badges</span> made in the 1700s.</p>
+          </div>
+
+          <div class="accordion mt-4" id="stitchAccordion">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#stitch1" aria-expanded="true" aria-controls="stitch1">
+                  <span class="stitch-index">01</span> Satin stitch <span class="stitch-pinyin">ping zhen</span>
+                </button>
+              </h3>
+              <div id="stitch1" class="accordion-collapse collapse show" data-bs-parent="#stitchAccordion">
+                <div class="accordion-body">
+                  <div class="row g-4 align-items-center">
+                    <div class="col-sm-5">
+                      <figure class="figure-frame">
+                        <img src="images/stitch-satin.jpg" width="640" height="640" loading="lazy" alt="Enlarged white crane wing: rows of smooth, parallel silk stitches, each feather outlined in dark thread.">
+                        <figcaption>Rank badge with crane (detail), 1736–95.</figcaption>
+                      </figure>
+                    </div>
+                    <div class="col-sm-7">
+                      <p>The foundation of Chinese embroidery. Long, straight stitches are laid side by side so closely that no fabric shows through, and the silk catches the light like still water.</p>
+                      <p class="mb-0">Changing the direction of the stitches changes how the color shines. On this crane, each feather is a separate small block of satin stitch.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#stitch2" aria-expanded="false" aria-controls="stitch2">
+                  <span class="stitch-index">02</span> Shaded satin <span class="stitch-pinyin">tao zhen</span>
+                </button>
+              </h3>
+              <div id="stitch2" class="accordion-collapse collapse" data-bs-parent="#stitchAccordion">
+                <div class="accordion-body">
+                  <div class="row g-4 align-items-center">
+                    <div class="col-sm-5">
+                      <figure class="figure-frame">
+                        <img src="images/stitch-shading.jpg" width="640" height="640" loading="lazy" alt="Enlarged embroidered peony whose petals shade from deep red to pale pink and white.">
+                        <figcaption>Rank badge with crane (detail), 1736–95.</figcaption>
+                      </figure>
+                    </div>
+                    <div class="col-sm-7">
+                      <p>To shade a petal, embroiderers work rows of long and short stitches that interlock, each row a step lighter or darker than the last.</p>
+                      <p class="mb-0">Up close you can count the steps. From a few feet away, the colors melt into one another.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#stitch3" aria-expanded="false" aria-controls="stitch3">
+                  <span class="stitch-index">03</span> Couching <span class="stitch-pinyin">pan jin</span>
+                </button>
+              </h3>
+              <div id="stitch3" class="accordion-collapse collapse" data-bs-parent="#stitchAccordion">
+                <div class="accordion-body">
+                  <div class="row g-4 align-items-center">
+                    <div class="col-sm-5">
+                      <figure class="figure-frame">
+                        <img src="images/stitch-couching.jpg" width="640" height="640" loading="lazy" alt="Enlarged gold dragon on blue silk, its body built from rows of gold thread held down by tiny stitches.">
+                        <figcaption>Lobed square table cover (detail), 1800s.</figcaption>
+                      </figure>
+                    </div>
+                    <div class="col-sm-7">
+                      <p>Metal-wrapped thread is too stiff to pull through silk, so it is laid on the surface and tacked down with tiny stitches of fine silk.</p>
+                      <p class="mb-0">Coiled row after row, couched gold turns a dragon into a sheet of light. Guangdong workshops sometimes raised it over padding for extra relief.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#stitch4" aria-expanded="false" aria-controls="stitch4">
+                  <span class="stitch-index">04</span> Peacock-feather thread
+                </button>
+              </h3>
+              <div id="stitch4" class="accordion-collapse collapse" data-bs-parent="#stitchAccordion">
+                <div class="accordion-body">
+                  <div class="row g-4 align-items-center">
+                    <div class="col-sm-5">
+                      <figure class="figure-frame">
+                        <img src="images/stitch-peacock.jpg" width="640" height="640" loading="lazy" alt="Enlarged corner of a rank badge: a dark green, glinting ground around blue cloud scrolls and a red sun.">
+                        <figcaption>Rank badge with crane (detail), 1736–95.</figcaption>
+                      </figure>
+                    </div>
+                    <div class="col-sm-7">
+                      <p>Some workshops, especially in Guangdong, twisted the shimmering filaments of peacock feathers into thread.</p>
+                      <p class="mb-0">The museum lists peacock feather among this badge’s materials, together with silk and gold thread. The glinting green ground is a good place to look for it.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#stitch5" aria-expanded="false" aria-controls="stitch5">
+                  <span class="stitch-index">05</span> Needle-loop embroidery
+                </button>
+              </h3>
+              <div id="stitch5" class="accordion-collapse collapse" data-bs-parent="#stitchAccordion">
+                <div class="accordion-body">
+                  <div class="row g-4 align-items-center">
+                    <div class="col-sm-5">
+                      <figure class="figure-frame">
+                        <img src="images/stitch-needleloop.jpg" width="560" height="560" loading="lazy" alt="Enlarged olive-gold embroidery made of tiny overlapping loops that form a scaly surface.">
+                        <figcaption>Phoenix and tree peony (detail), 1300s.</figcaption>
+                      </figure>
+                    </div>
+                    <div class="col-sm-7">
+                      <p>A technique prized in the Yuan dynasty (1271–1368). Rows of tiny loops are worked over pieces of gilded or silvered paper and attached to the silk only along the outlines, giving a scaly, glinting surface.</p>
+                      <p class="mb-0">The loops are heavy and the silk underneath was light, so few pieces have survived whole. This phoenix is a fragment.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#stitch6" aria-expanded="false" aria-controls="stitch6">
+                  <span class="stitch-index">06</span> Split-thread shading
+                </button>
+              </h3>
+              <div id="stitch6" class="accordion-collapse collapse" data-bs-parent="#stitchAccordion">
+                <div class="accordion-body">
+                  <div class="row g-4 align-items-center">
+                    <div class="col-sm-5">
+                      <figure class="figure-frame">
+                        <img src="images/stitch-split-thread.jpg" width="600" height="600" loading="lazy" alt="Enlarged embroidered birds perched on a branch, their feathers shaded in extremely fine silk.">
+                        <figcaption>A Myriad of Birds (detail), 1700s–1800s.</figcaption>
+                      </figure>
+                    </div>
+                    <div class="col-sm-7">
+                      <p>An embroidery thread is made of several fine strands. Su embroiderers separate it into halves, quarters, eighths and even sixteenths, saving the finest strands for the softest gradients, like the breast of a bird.</p>
+                      <p class="mb-0">The museum notes that this panel was made with extremely fine silk threads.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="also-know">
+            <h3 class="h5">Three more stitches to know</h3>
+            <p><strong>Pengmao</strong> (Xiang): a “fluffy” stitch that lifts the silk like fur.<br>
+               <strong>Random stitch, or luanzhen</strong> (Su): crisscrossing layers of stitches, developed in the 1930s for a look like oil painting.<br>
+               <strong>Seed stitch, or da zi</strong>: tiny knots packed together to build texture, like the heart of a flower.</p>
+          </div>
+        </section>
+
+        <!-- ===== 4. Timeline: Bootstrap List group ===== -->
+        <section id="timeline" class="learn-section" aria-labelledby="timeline-title">
+          <p class="eyebrow">History</p>
+          <h2 id="timeline-title">A short timeline</h2>
+          <!-- jQuery adds filter buttons above this list (js/main.js, section 3d); data-era groups the events -->
+          <ol class="list-group timeline mt-4">
+            <li class="list-group-item" data-era="early">
+              <span class="timeline-date">2nd century BCE</span>
+              <div>
+                <h3>Silks for the tomb</h3>
+                <p>Western Han embroiderers make the silks later buried at Mawangdui in Changsha. They are excavated in 1972.</p>
+              </div>
+            </li>
+            <li class="list-group-item" data-era="early">
+              <span class="timeline-date">960–1279</span>
+              <div>
+                <h3>A golden age</h3>
+                <p>In the Song dynasty, Shu embroidery reaches its peak, and Guangzhou’s busy port starts carrying Yue embroidery abroad.</p>
+              </div>
+            </li>
+            <li class="list-group-item" data-era="early">
+              <span class="timeline-date">1391</span>
+              <div>
+                <h3>Rank you can wear</h3>
+                <p>Ming court rules tell officials to wear embroidered rank badges: birds for civil officials, animals for military officers.</p>
+              </div>
+            </li>
+            <li class="list-group-item" data-era="modern">
+              <span class="timeline-date">1904</span>
+              <div>
+                <h3>A name from an empress</h3>
+                <p>Shen Shou’s embroidery is presented for Empress Dowager Cixi’s 70th birthday. The empress writes her the character <em>shou</em> (longevity), which becomes her name.</p>
+              </div>
+            </li>
+            <li class="list-group-item" data-era="modern">
+              <span class="timeline-date">1915</span>
+              <div>
+                <h3>Suzhou in San Francisco</h3>
+                <p>An embroidered portrait by Shen Shou wins a top prize at the Panama-Pacific International Exposition.</p>
+              </div>
+            </li>
+            <li class="list-group-item" data-era="modern">
+              <span class="timeline-date">1919</span>
+              <div>
+                <h3>The craft in writing</h3>
+                <p>Shen Shou dictates her embroidery manual to the scholar Zhang Jian. It is often called the first book on Chinese embroidery technique.</p>
+              </div>
+            </li>
+            <li class="list-group-item" data-era="modern">
+              <span class="timeline-date">1930s</span>
+              <div>
+                <h3>Painting with random stitches</h3>
+                <p>Random stitch, built from crisscrossing layers of thread, brings the look of oil painting to Su embroidery.</p>
+              </div>
+            </li>
+            <li class="list-group-item" data-era="modern">
+              <span class="timeline-date">1950s</span>
+              <div>
+                <h3>Tigers with fur</h3>
+                <p>Yu Zhenhui develops pengmao, the “fluffy” stitch behind Xiang embroidery’s lifelike tigers.</p>
+              </div>
+            </li>
+            <li class="list-group-item is-highlight" data-era="today">
+              <span class="timeline-date">2004</span>
+              <div>
+                <h3>China joins the convention</h3>
+                <p>China ratifies UNESCO’s Convention for the Safeguarding of the Intangible Cultural Heritage.</p>
+              </div>
+            </li>
+            <li class="list-group-item" data-era="today">
+              <span class="timeline-date">2006</span>
+              <div>
+                <h3>Four schools, one list</h3>
+                <p>Su, Xiang, Yue and Shu embroidery enter China’s first national list of intangible cultural heritage.</p>
+              </div>
+            </li>
+            <li class="list-group-item is-highlight" data-era="today">
+              <span class="timeline-date">2009</span>
+              <div>
+                <h3>An urgent warning</h3>
+                <p>UNESCO places the traditional Li textile techniques of Hainan (spinning, dyeing, weaving and embroidering) on its list of heritage in need of urgent safeguarding.</p>
+              </div>
+            </li>
+            <li class="list-group-item is-highlight" data-era="today">
+              <span class="timeline-date">2024</span>
+              <div>
+                <h3>A comeback</h3>
+                <p>With practitioners up from about 1,000 to nearly 20,000, the Li techniques move to UNESCO’s Representative List.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- ===== 5. Why it’s at risk ===== -->
+        <section id="risk" class="learn-section" aria-labelledby="risk-title">
+          <p class="eyebrow">What’s at stake</p>
+          <h2 id="risk-title">Why it’s at risk, and why there’s hope</h2>
+          <div class="prose">
+            <p>Fine hand embroidery is slow. A large piece can occupy a skilled embroiderer for months, and mastery takes years of training. Machine-made imitations are cheaper and faster, and many young people choose work that pays sooner. When an experienced embroiderer retires without students, her techniques can disappear with her.</p>
+            <p>But safeguarding works. When UNESCO listed the Li textile techniques for urgent safeguarding in 2009, about 1,000 people still practiced them. After years of training programs and classes in schools, nearly 20,000 do.</p>
+          </div>
+
+          <div class="row g-4 mt-2">
+            <div class="col-md-6">
+              <div class="risk-compare h-100">
+                <div class="compare-row">
+                  <div>
+                    <p class="stat-num">1,000</p>
+                    <p class="stat-label">about this many in 2009</p>
+                  </div>
+                  <svg class="compare-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <div>
+                    <p class="stat-num">20,000</p>
+                    <p class="stat-label">nearly this many by 2024</p>
+                  </div>
+                </div>
+                <p class="stat-label mt-4 mb-0">People practicing the Li textile techniques of Hainan, according to UNESCO.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="learn-cta section-ink h-100">
+                <h3>Help write the next chapter.</h3>
+                <p>Your gift pays for apprentices to learn from masters, one stitch at a time.</p>
+                <a class="btn btn-cinnabar" href="donate.html">Donate</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ===== Footer (same on all pages) ===== -->
+<footer class="site-footer section-ink">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-5">
+        <a class="footer-brand" href="index.html">
+          <svg class="brand-seal" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="6" fill="#B23A26"/><path d="M5.5 28.5c5.5-7 11.5 3.5 17-3.6" fill="none" stroke="#F5EFE4" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="3 2.7"/><path d="M21.4 23.9 34 8 23.5 25.2a1.3 1.3 0 0 1-2.1-1.3z" fill="#F5EFE4"/><path d="M22.9 23.3 24.4 21.3" stroke="#B23A26" stroke-width="0.8" stroke-linecap="round"/></svg>
+          Golden Needle
+        </a>
+        <p class="footer-note">Keeping China’s embroidery heritage in living hands.</p>
+        <p class="footer-note small mb-0">Golden Needle is a fictional organization created for a student web design project. No real donations are collected.</p>
+      </div>
+      <div class="col-6 col-lg-3 offset-lg-1">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="learn.html">Learning Center</a></li>
+          <li><a href="donate.html">Donate</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h2>Image credits</h2>
+        <p class="footer-note small mb-0">All embroidery photographs come from <a href="https://www.clevelandart.org/open-access">The Cleveland Museum of Art Open Access</a> program (CC0, public domain).</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Golden Needle</span>
+      <span>Built with Bootstrap 5 and jQuery · Set in Cormorant Garamond &amp; Jost</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Scripts (the order matters) =====
+     1. jQuery library: self-hosted, like Bootstrap; must load before any jQuery code
+     2. Bootstrap's JavaScript: carousel, modal, tabs, tooltips and other components
+     3. Our custom jQuery code, kept in its own file -->
+<script src="js/jquery-4.1.0.min.js"></script>
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

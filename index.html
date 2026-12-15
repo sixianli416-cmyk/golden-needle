@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golden Needle | Keep China’s Embroidery Heritage Alive</title>
+  <meta name="description" content="Golden Needle helps keep China’s intangible heritage of silk embroidery alive: we fund apprenticeships, film master embroiderers and teach the public.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!--
+  HOME PAGE
+  Bootstrap components used here: Navbar (shared on every page), Carousel, Card,
+  Badge, Modal, Buttons, Forms (inside the modal).
+  jQuery features (js/main.js): slideshow autoplay with a Pause/Play button,
+  numbers that count up, "look closer" loupe on the crane photo, newsletter
+  thank-you message, back-to-top button.
+  Layout: Bootstrap grid (.container, .row, .col-*) in every section.
+-->
+<a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+<!-- ===== Navigation (same Bootstrap navbar on all pages) ===== -->
+<nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <svg class="brand-seal" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="6" fill="#B23A26"/><path d="M5.5 28.5c5.5-7 11.5 3.5 17-3.6" fill="none" stroke="#F5EFE4" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="3 2.7"/><path d="M21.4 23.9 34 8 23.5 25.2a1.3 1.3 0 0 1-2.1-1.3z" fill="#F5EFE4"/><path d="M22.9 23.3 24.4 21.3" stroke="#B23A26" stroke-width="0.8" stroke-linecap="round"/></svg>
+      Golden Needle
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="learn.html">Learning Center</a></li>
+        <li class="nav-item"><a class="nav-link nav-cta" href="donate.html">Donate</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- ===== Hero: Bootstrap Carousel (4 slides) =====
+       Autoplay and its Pause/Play button are added by jQuery (js/main.js, section 2a). -->
+  <section id="heroCarousel" class="hero-carousel carousel slide carousel-fade" aria-label="Featured embroideries">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1: Two thousand years"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2: Painting with a needle"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3: Four great traditions"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3" aria-label="Slide 4: Our cause"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <img src="images/carousel-crane.jpg" class="d-block w-100" width="1600" height="900" fetchpriority="high"
+             alt="Embroidered white crane with spread wings flying among red clouds and flowers on a shimmering green ground.">
+        <div class="carousel-caption">
+          <div class="container">
+            <div class="row">
+              <div class="col-lg-7 col-xl-6">
+                <p class="eyebrow">Chinese embroidery · Living heritage</p>
+                <h1 class="hero-title">Two thousand years, one stitch at a time.</h1>
+                <p class="hero-text">China’s silk embroidery is a living art. It survives only as long as someone is still learning it.</p>
+                <div class="d-flex flex-wrap gap-3">
+                  <a class="btn btn-cinnabar" href="donate.html">Donate</a>
+                  <a class="btn btn-outline-silk" href="learn.html">Explore the craft</a>
+                </div>
+                <p class="hero-credit">Rank badge (detail), Qing dynasty, 1736–95. Cleveland Museum of Art, CC0.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <img src="images/carousel-birds.jpg" class="d-block w-100" width="1600" height="900"
+             alt="Embroidered pine branches filled with birds, including a long-tailed magpie and a hawk, on pale silk.">
+        <div class="carousel-caption">
+          <div class="container">
+            <div class="row">
+              <div class="col-lg-7 col-xl-6">
+                <p class="eyebrow">Painting with a needle</p>
+                <h2 class="hero-title">A hundred birds, ten thousand stitches.</h2>
+                <p class="hero-text">To shade a single feather, embroiderers may split one silk thread into as many as sixteen finer strands.</p>
+                <div class="d-flex flex-wrap gap-3">
+                  <a class="btn btn-cinnabar" href="learn.html#stitches">See the stitches</a>
+                </div>
+                <p class="hero-credit">A Myriad of Birds (detail), Qing dynasty, 1700s–1800s. Cleveland Museum of Art, CC0.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-item">
+        <img src="images/carousel-peony.jpg" class="d-block w-100" width="1600" height="900"
+             alt="Embroidered red peonies and leaves in gold and blue spreading across deep indigo satin.">
+        <div class="carousel-caption">
+          <div class="container">
+            <div class="row">
+              <div class="col-lg-7 col-xl-6">
+                <p class="eyebrow">Four great traditions</p>
+                <h2 class="hero-title">Su, Xiang, Yue and Shu.</h2>
+                <p class="hero-text">Four regions, four ways of seeing the world. All four became national intangible cultural heritage in 2006.</p>
+                <div class="d-flex flex-wrap gap-3">
+                  <a class="btn btn-cinnabar" href="learn.html#schools">Meet the four schools</a>
+                </div>
+                <p class="hero-credit">Embroidery from a cloud collar (detail), Yuan to early Ming dynasty, 1300s. Cleveland Museum of Art, CC0.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="carousel-item">
+        <img src="images/carousel-tablecloth.jpg" class="d-block w-100" width="1600" height="900"
+             alt="Scattered embroidered flowers and a peacock in a wreath of gold thread on bright red silk.">
+        <div class="carousel-caption">
+          <div class="container">
+            <div class="row">
+              <div class="col-lg-7 col-xl-6">
+                <p class="eyebrow">Our cause</p>
+                <h2 class="hero-title">Pass the golden needle.</h2>
+                <p class="hero-text">Fund the apprenticeships that carry this craft from master to student.</p>
+                <div class="d-flex flex-wrap gap-3">
+                  <a class="btn btn-cinnabar" href="donate.html">Give today</a>
+                  <a class="btn btn-outline-silk" href="#help">How it works</a>
+                </div>
+                <p class="hero-credit">Tablecloth (detail), China, about 1900. Cleveland Museum of Art, CC0.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous slide</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next slide</span>
+    </button>
+  </section>
+
+  <!-- ===== Mission (grid: image + text) ===== -->
+  <section class="section" id="mission" aria-labelledby="mission-title">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-lg-6 col-xl-5 order-2 order-lg-1">
+          <figure class="figure-frame mission-figure">
+            <img src="images/mission-crane-detail.jpg" width="880" height="1100" loading="lazy"
+                 alt="Close-up of an embroidered white crane: every feather is a separate block of smooth silk stitches outlined in dark thread.">
+            <figcaption><strong>Look closer:</strong> every feather is its own block of satin stitches. Rank badge (detail), Qing dynasty, 1736–95. Cleveland Museum of Art, CC0.</figcaption>
+          </figure>
+        </div>
+        <div class="col-lg-6 offset-xl-1 order-1 order-lg-2">
+          <p class="eyebrow">Why we exist</p>
+          <h2 id="mission-title">A craft that lives in hands, not in glass cases.</h2>
+          <div class="prose">
+            <p class="lead">A museum can keep an embroidered robe for centuries. It can’t keep the knowledge of how that robe was made. That lives only in the hands of the people who still practice the craft, and in the students they teach.</p>
+            <p>Golden Needle works to keep that chain unbroken. We pay for apprenticeships with master embroiderers, film techniques before they are lost, and help New Yorkers discover why this heritage matters.</p>
+          </div>
+          <blockquote class="idiom">
+            “Passing on the golden needle.”
+            <span>Our name comes from a Chinese idiom that means sharing the secrets of a craft, so that it can outlive its maker.</span>
+          </blockquote>
+          <a class="link-arrow" href="learn.html">Visit the Learning Center
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Numbers (grid: 2 columns on mobile, 4 on desktop) =====
+       jQuery counts each .count[data-count] up from 0 when the strip scrolls into view.
+       The year 2006 is a date, not an amount, so it does not count. -->
+  <section class="stats section-sm" aria-label="Embroidery heritage in numbers">
+    <div class="container">
+      <div class="row row-cols-2 row-cols-md-4 g-4">
+        <div class="col">
+          <p class="stat-num"><span class="count" data-count="2000">2,000</span><sup>+</sup></p>
+          <p class="stat-label">years of embroidered silk, from the Han tombs of Mawangdui to today</p>
+        </div>
+        <div class="col">
+          <p class="stat-num"><span class="count" data-count="4">4</span></p>
+          <p class="stat-label">great regional schools: Su, Xiang, Yue and Shu</p>
+        </div>
+        <div class="col">
+          <p class="stat-num">2006</p>
+          <p class="stat-label">the year all four joined China’s first national heritage list</p>
+        </div>
+        <div class="col">
+          <p class="stat-num"><span class="count" data-count="122">122</span></p>
+          <p class="stat-label">stitches recorded in Shu embroidery alone</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== The four schools (Bootstrap Cards + Badges) ===== -->
+  <section class="section section-tint" id="schools" aria-labelledby="schools-title">
+    <div class="container">
+      <div class="row section-head g-4 align-items-end">
+        <div class="col-lg-7">
+          <p class="eyebrow">The four great embroideries</p>
+          <h2 id="schools-title" class="mb-0">One craft, four regional voices.</h2>
+        </div>
+        <div class="col-lg-5">
+          <p class="lead mb-0">Each school grew out of its own landscape, materials and taste. Learn to tell them apart.</p>
+        </div>
+      </div>
+
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+        <div class="col">
+          <article class="card school-card h-100">
+            <div class="card-body">
+              <p class="school-num">01</p>
+              <h3 class="card-title">Su</h3>
+              <span class="badge badge-thread mb-3">Suzhou · Jiangsu</span>
+              <p class="card-text">Refined and painterly, worked in finely split silk. Its showpieces are double-sided: finished on the front and on the back.</p>
+            </div>
+            <div class="card-footer">
+              <a class="link-arrow stretched-link" href="learn.html#su">Explore Su
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="card school-card h-100">
+            <div class="card-body">
+              <p class="school-num">02</p>
+              <h3 class="card-title">Xiang</h3>
+              <span class="badge badge-thread mb-3">Changsha · Hunan</span>
+              <p class="card-text">Bold and lifelike. A “fluffy” stitch lifts the silk like fur, so its tigers and lions look ready to leap.</p>
+            </div>
+            <div class="card-footer">
+              <a class="link-arrow stretched-link" href="learn.html#xiang">Explore Xiang
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="card school-card h-100">
+            <div class="card-body">
+              <p class="school-num">03</p>
+              <h3 class="card-title">Yue</h3>
+              <span class="badge badge-thread mb-3">Guangdong</span>
+              <p class="card-text">Dense, festive scenes in bright color, sometimes worked in couched gold or even peacock-feather thread.</p>
+            </div>
+            <div class="card-footer">
+              <a class="link-arrow stretched-link" href="learn.html#yue">Explore Yue
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="card school-card h-100">
+            <div class="card-body">
+              <p class="school-num">04</p>
+              <h3 class="card-title">Shu</h3>
+              <span class="badge badge-thread mb-3">Chengdu · Sichuan</span>
+              <p class="card-text">Smooth, even and crisp, with 122 traditional stitches in 12 families. Its best-loved subject: the giant panda.</p>
+            </div>
+            <div class="card-footer">
+              <a class="link-arrow stretched-link" href="learn.html#shu">Explore Shu
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== How your gift helps (Cards with images) ===== -->
+  <section class="section" id="help" aria-labelledby="help-title">
+    <div class="container">
+      <div class="row section-head g-4 align-items-end">
+        <div class="col-lg-7">
+          <p class="eyebrow">How your gift helps</p>
+          <h2 id="help-title" class="mb-0">Three ways we keep the thread unbroken.</h2>
+        </div>
+        <div class="col-lg-5">
+          <p class="lead mb-0">Every program puts money where the knowledge lives: in the hands of embroiderers and their students.</p>
+        </div>
+      </div>
+
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+          <article class="card help-card h-100">
+            <img class="card-img-top" src="images/card-apprenticeship.jpg" width="800" height="600" loading="lazy"
+                 alt="Embroidered pink and red peonies with gold-thread scrolls on brown silk.">
+            <div class="card-body">
+              <span class="badge badge-cinnabar">Most needed</span>
+              <h3 class="card-title">Apprenticeships</h3>
+              <p class="card-text">Stipends let young embroiderers train with a master for a full year, instead of leaving the craft for faster-paying work.</p>
+            </div>
+            <div class="card-footer">
+              <a class="link-arrow stretched-link" href="donate.html">Fund an apprentice
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="card help-card h-100">
+            <img class="card-img-top" src="images/card-archive.jpg" width="800" height="600" loading="lazy"
+                 alt="Embroidered golden qilin, a mythical beast, standing on waves under blue clouds.">
+            <div class="card-body">
+              <span class="badge badge-thread">Free to watch</span>
+              <h3 class="card-title">A living archive</h3>
+              <p class="card-text">We film masters at work, close up and stitch by stitch, and share the footage freely with schools and museums.</p>
+            </div>
+            <div class="card-footer">
+              <a class="link-arrow stretched-link" href="donate.html">Support the archive
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="card help-card h-100">
+            <img class="card-img-top" src="images/card-workshop.jpg" width="800" height="600" loading="lazy"
+                 alt="Embroidered pink flower medallion framed by blue scrolls and fretwork on pale gold silk.">
+            <div class="card-body">
+              <span class="badge badge-thread">New York</span>
+              <h3 class="card-title">Workshops for beginners</h3>
+              <p class="card-text">Hands-on classes where anyone can learn satin stitch from a visiting master and go home with a first sampler.</p>
+            </div>
+            <div class="card-footer">
+              <a class="link-arrow stretched-link" href="donate.html">Sponsor a class
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Quote band ===== -->
+  <section class="section quote-band section-ink" aria-label="A traditional saying">
+    <div class="container text-center">
+      <figure class="mb-0">
+        <blockquote>
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p class="quote-text">Stitch a flower and it gives off fragrance. Stitch a bird and you can hear it sing. Stitch a tiger and it runs.</p>
+        </blockquote>
+        <figcaption>A traditional saying about Xiang embroidery</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ===== Call to action (opens the Bootstrap Modal) ===== -->
+  <section class="section text-center" aria-labelledby="cta-title">
+    <div class="container">
+      <svg class="thread-divider" viewBox="0 0 420 40" aria-hidden="true" focusable="false"><path d="M4 22c40-26 80 22 128 2s90-24 132-2 60 10 92 0" fill="none" stroke="#B23A26" stroke-width="2" stroke-linecap="round" stroke-dasharray="9 7"/><path d="M355.6 20.4 417 9.5 356.4 23.6a1.6 1.6 0 0 1-.8-3.2z" fill="#1E2738"/><path d="M359.5 21.3 365 20.3" stroke="#F5EFE4" stroke-width="0.9" stroke-linecap="round"/></svg>
+      <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-7">
+          <h2 id="cta-title">Every master was once a beginner.</h2>
+          <p class="lead text-muted-ink">A gift today pays for thread, tuition and time: the three things an apprentice needs most.</p>
+          <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+            <a class="btn btn-cinnabar btn-lg" href="donate.html">Donate now</a>
+            <button type="button" class="btn btn-outline-ink btn-lg" data-bs-toggle="modal" data-bs-target="#newsletterModal">Get Stitch Notes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer (same on all pages) ===== -->
+<footer class="site-footer section-ink">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-5">
+        <a class="footer-brand" href="index.html">
+          <svg class="brand-seal" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="6" fill="#B23A26"/><path d="M5.5 28.5c5.5-7 11.5 3.5 17-3.6" fill="none" stroke="#F5EFE4" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="3 2.7"/><path d="M21.4 23.9 34 8 23.5 25.2a1.3 1.3 0 0 1-2.1-1.3z" fill="#F5EFE4"/><path d="M22.9 23.3 24.4 21.3" stroke="#B23A26" stroke-width="0.8" stroke-linecap="round"/></svg>
+          Golden Needle
+        </a>
+        <p class="footer-note">Keeping China’s embroidery heritage in living hands.</p>
+        <p class="footer-note small mb-0">Golden Needle is a fictional organization created for a student web design project. No real donations are collected.</p>
+      </div>
+      <div class="col-6 col-lg-3 offset-lg-1">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="learn.html">Learning Center</a></li>
+          <li><a href="donate.html">Donate</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h2>Image credits</h2>
+        <p class="footer-note small mb-0">All embroidery photographs come from <a href="https://www.clevelandart.org/open-access">The Cleveland Museum of Art Open Access</a> program (CC0, public domain).</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Golden Needle</span>
+      <span>Built with Bootstrap 5 and jQuery · Set in Cormorant Garamond &amp; Jost</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Bootstrap Modal: newsletter sign-up ===== -->
+<div class="modal fade" id="newsletterModal" tabindex="-1" role="dialog" aria-labelledby="newsletterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="newsletterTitle">Stitch Notes</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="newsletterForm" novalidate>
+          <p>One short letter a month: a stitch to know, a master to meet and a workshop near you.</p>
+          <div class="form-floating mb-3">
+            <input type="email" class="form-control" id="nlEmail" name="email" placeholder="name@example.com" autocomplete="email" required>
+            <label for="nlEmail">Email address</label>
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+          <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" id="nlWorkshops" name="workshops" checked>
+            <label class="form-check-label" for="nlWorkshops">Tell me about workshops in New York</label>
+          </div>
+          <button class="btn btn-cinnabar w-100" type="submit">Subscribe</button>
+          <p class="form-note">Demo form: nothing is sent or stored.</p>
+        </form>
+        <div id="newsletterThanks" class="text-center py-3 d-none" role="status" tabindex="-1">
+          <svg class="brand-seal mb-3" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="6" fill="#B23A26"/><path d="M5.5 28.5c5.5-7 11.5 3.5 17-3.6" fill="none" stroke="#F5EFE4" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="3 2.7"/><path d="M21.4 23.9 34 8 23.5 25.2a1.3 1.3 0 0 1-2.1-1.3z" fill="#F5EFE4"/><path d="M22.9 23.3 24.4 21.3" stroke="#B23A26" stroke-width="0.8" stroke-linecap="round"/></svg>
+          <h3>You’re on the list.</h3>
+          <!-- jQuery writes a personal note here (js/main.js, section 2c) -->
+          <p class="thanks-note">Thanks for following the thread.</p>
+          <p class="form-note mt-0">In this demo, no email was actually saved.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Scripts (the order matters) =====
+     1. jQuery library: self-hosted, like Bootstrap; must load before any jQuery code
+     2. Bootstrap's JavaScript: carousel, modal, tabs, tooltips and other components
+     3. Our custom jQuery code, kept in its own file -->
+<script src="js/jquery-4.1.0.min.js"></script>
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

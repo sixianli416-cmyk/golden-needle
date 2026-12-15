@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donate | Golden Needle</title>
+  <meta name="description" content="Support apprenticeships, a living archive and public workshops that keep China’s embroidery heritage alive.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!--
+  DONATE PAGE
+  Bootstrap components used here: Navbar (shared), Breadcrumb, Alert, Button group,
+  Input group, Forms (floating labels, switch, validation), Progress, List group,
+  Spinner, Toast, Close button.
+  jQuery features (js/main.js): live gift summary that highlights the matching
+  tier, fields that slide open, animated campaign progress that grows after a
+  demo gift, thank-you toast, back-to-top button.
+  Layout: Bootstrap grid (.container, .row, .col-*), form + sticky sidebar on desktop.
+-->
+<a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+<!-- ===== Navigation (same Bootstrap navbar on all pages) ===== -->
+<nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <svg class="brand-seal" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="6" fill="#B23A26"/><path d="M5.5 28.5c5.5-7 11.5 3.5 17-3.6" fill="none" stroke="#F5EFE4" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="3 2.7"/><path d="M21.4 23.9 34 8 23.5 25.2a1.3 1.3 0 0 1-2.1-1.3z" fill="#F5EFE4"/><path d="M22.9 23.3 24.4 21.3" stroke="#B23A26" stroke-width="0.8" stroke-linecap="round"/></svg>
+      Golden Needle
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="learn.html">Learning Center</a></li>
+        <li class="nav-item"><a class="nav-link nav-cta active" aria-current="page" href="donate.html">Donate</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- ===== Page header (grid: text + image) ===== -->
+  <header class="page-header donate-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Donate</li>
+        </ol>
+      </nav>
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-lg-6">
+          <p class="eyebrow">Donate</p>
+          <h1>Pass the golden needle.</h1>
+          <p class="lead text-muted-ink">Your gift buys thread, tuition and time: the three things an apprentice needs to carry a 2,000-year-old craft forward.</p>
+        </div>
+        <div class="col-lg-6">
+          <figure class="figure-frame">
+            <img src="images/donate-unfinished-robe.jpg" width="1200" height="800"
+                 alt="Two embroidered dragon roundels above a border of waves and slanting stripes on dark silk; the robe was never finished.">
+            <figcaption><strong>Unfinished robe,</strong> Qing dynasty, 1800–1825. Someone stopped stitching here and never came back to it. Help today’s apprentices finish their work. Cleveland Museum of Art, CC0.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== Donation form + sidebar ===== -->
+  <section class="section pt-4" aria-label="Make a gift">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+
+        <!-- Form column -->
+        <div class="col-lg-7">
+          <div class="alert alert-demo alert-dismissible fade show" role="alert">
+            <strong>Demo only.</strong> Golden Needle is a fictional organization made for a class project. This form never asks for payment details and nothing is charged.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+
+          <form id="donateForm" class="donate-card" novalidate>
+            <!-- Step 1: frequency (Bootstrap Button group) -->
+            <fieldset>
+              <legend class="form-step"><span>01</span>How often?</legend>
+              <div class="btn-group w-100" role="group" aria-label="Gift frequency">
+                <input type="radio" class="btn-check" name="frequency" id="freqOnce" value="once" checked>
+                <label class="btn btn-choice" for="freqOnce">One time</label>
+                <input type="radio" class="btn-check" name="frequency" id="freqMonthly" value="monthly">
+                <label class="btn btn-choice" for="freqMonthly">Monthly</label>
+              </div>
+            </fieldset>
+
+            <!-- Step 2: amount (Button group + Input group that jQuery slides open) -->
+            <fieldset>
+              <legend class="form-step"><span>02</span>Choose an amount</legend>
+              <div class="btn-group amount-group w-100" role="group" aria-label="Gift amount">
+                <input type="radio" class="btn-check" name="amount" id="amt25" value="25">
+                <label class="btn btn-choice" for="amt25">$25</label>
+                <input type="radio" class="btn-check" name="amount" id="amt50" value="50" checked>
+                <label class="btn btn-choice" for="amt50">$50</label>
+                <input type="radio" class="btn-check" name="amount" id="amt100" value="100">
+                <label class="btn btn-choice" for="amt100">$100</label>
+                <input type="radio" class="btn-check" name="amount" id="amt250" value="250">
+                <label class="btn btn-choice" for="amt250">$250</label>
+                <input type="radio" class="btn-check" name="amount" id="amtOther" value="other">
+                <label class="btn btn-choice btn-other" for="amtOther">Other</label>
+              </div>
+
+              <div class="slide-panel" id="otherAmountWrap">
+                <label class="form-label" for="otherAmount">Your amount</label>
+                <div class="input-group has-validation">
+                  <span class="input-group-text">$</span>
+                  <input type="number" class="form-control" id="otherAmount" name="otherAmount" min="5" max="100000" step="1" inputmode="numeric" placeholder="At least 5" disabled>
+                  <span class="input-group-text">USD</span>
+                  <div class="invalid-feedback">Please enter a whole-dollar amount of at least $5.</div>
+                </div>
+              </div>
+
+              <p class="impact-note" aria-live="polite">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10A4.25 4.25 0 0 1 12 7.6a4.25 4.25 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                <span id="impactText">$50 keeps one apprentice in silk thread for a month.</span>
+              </p>
+            </fieldset>
+
+            <!-- Step 3: details (floating labels, switch, a field that jQuery slides open) -->
+            <fieldset>
+              <legend class="form-step"><span>03</span>Your details</legend>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="firstName" name="firstName" placeholder="First name" autocomplete="given-name" required>
+                    <label for="firstName">First name</label>
+                    <div class="invalid-feedback">Please add your first name.</div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="lastName" name="lastName" placeholder="Last name" autocomplete="family-name" required>
+                    <label for="lastName">Last name</label>
+                    <div class="invalid-feedback">Please add your last name.</div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-floating">
+                    <input type="email" class="form-control" id="donorEmail" name="email" placeholder="name@example.com" autocomplete="email" required>
+                    <label for="donorEmail">Email for your receipt</label>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-check form-switch mt-4">
+                <input class="form-check-input" type="checkbox" role="switch" id="dedicate" aria-controls="dedicateWrap" aria-expanded="false">
+                <label class="form-check-label" for="dedicate">Give in honor of someone</label>
+              </div>
+              <div class="slide-panel" id="dedicateWrap">
+                <div class="form-floating">
+                  <input type="text" class="form-control" id="honoree" name="honoree" placeholder="Their name" disabled>
+                  <label for="honoree">In honor of</label>
+                </div>
+              </div>
+
+              <div class="form-check mt-3">
+                <input class="form-check-input" type="checkbox" id="donorNews" name="newsletter" checked>
+                <label class="form-check-label" for="donorNews">Send me Stitch Notes, our monthly letter</label>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-cinnabar btn-lg w-100" id="donateBtn">
+              <span class="spinner-border spinner-border-sm me-2 d-none" aria-hidden="true"></span>
+              <span class="btn-label">Give $50 once</span>
+            </button>
+            <p class="form-note">Demo only: no payment details are requested, sent or stored.</p>
+          </form>
+        </div>
+
+        <!-- Sidebar column -->
+        <aside class="col-lg-5" aria-label="Campaign progress and what your gift does">
+          <div class="donate-sidebar">
+            <!-- data-* numbers are read by jQuery to animate the card (js/main.js, section 4c) -->
+            <div class="campaign-card" data-raised="18640" data-goal="30000" data-donors="214">
+              <p class="eyebrow">2027 Apprenticeship Fund</p>
+              <p class="campaign-raised"><span class="big">$18,640</span> raised of our $30,000 goal</p>
+              <div class="progress" role="progressbar" aria-label="Apprenticeship Fund progress" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-bar" style="width: 62%"></div>
+              </div>
+              <div class="campaign-meta"><span class="campaign-percent">62% funded</span><span class="campaign-donors">214 donors</span></div>
+              <p>The goal: twelve one-year apprenticeships with master embroiderers.</p>
+            </div>
+
+            <h2 class="h3 mt-5 mb-3">What your gift does</h2>
+            <!-- jQuery highlights the row that matches the chosen amount (data-tier) -->
+            <ul class="list-group tiers">
+              <li class="list-group-item" data-tier="25"><span class="tier-amount">$25</span><span class="tier-text">A starter kit for one workshop student: needles, silk floss and a hoop.</span></li>
+              <li class="list-group-item" data-tier="50"><span class="tier-amount">$50</span><span class="tier-text">A month of silk thread for one apprentice.</span></li>
+              <li class="list-group-item" data-tier="100"><span class="tier-amount">$100</span><span class="tier-text">A full day of one-on-one teaching with a master.</span></li>
+              <li class="list-group-item" data-tier="250"><span class="tier-amount">$250</span><span class="tier-text">Filming one technique, start to finish, for the open archive.</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Other ways to help (grid: 3 columns) ===== -->
+  <section class="section section-tint" aria-labelledby="ways-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Not ready to give?</p>
+        <h2 id="ways-title" class="mb-0">Other ways to help</h2>
+      </div>
+      <div class="row row-cols-1 row-cols-md-3 g-4 g-lg-5">
+        <div class="col">
+          <div class="ways-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <h3>Volunteer</h3>
+          <p class="text-muted-ink">Help set up our New York workshops, welcome visitors at events, or translate stories from master embroiderers.</p>
+        </div>
+        <div class="col">
+          <div class="ways-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="6" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <h3>Share what you learned</h3>
+          <p class="text-muted-ink">Send a friend to our <a href="learn.html">Learning Center</a>. People protect what they understand.</p>
+        </div>
+        <div class="col">
+          <div class="ways-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="7.5" width="17" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M3.5 12.5h17" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <h3>Double your gift</h3>
+          <p class="text-muted-ink">Many employers match charitable gifts. Ask your human resources team whether yours does.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer (same on all pages) ===== -->
+<footer class="site-footer section-ink">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-5">
+        <a class="footer-brand" href="index.html">
+          <svg class="brand-seal" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="6" fill="#B23A26"/><path d="M5.5 28.5c5.5-7 11.5 3.5 17-3.6" fill="none" stroke="#F5EFE4" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="3 2.7"/><path d="M21.4 23.9 34 8 23.5 25.2a1.3 1.3 0 0 1-2.1-1.3z" fill="#F5EFE4"/><path d="M22.9 23.3 24.4 21.3" stroke="#B23A26" stroke-width="0.8" stroke-linecap="round"/></svg>
+          Golden Needle
+        </a>
+        <p class="footer-note">Keeping China’s embroidery heritage in living hands.</p>
+        <p class="footer-note small mb-0">Golden Needle is a fictional organization created for a student web design project. No real donations are collected.</p>
+      </div>
+      <div class="col-6 col-lg-3 offset-lg-1">
+        <h2>Explore</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="learn.html">Learning Center</a></li>
+          <li><a href="donate.html">Donate</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h2>Image credits</h2>
+        <p class="footer-note small mb-0">All embroidery photographs come from <a href="https://www.clevelandart.org/open-access">The Cleveland Museum of Art Open Access</a> program (CC0, public domain).</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Golden Needle</span>
+      <span>Built with Bootstrap 5 and jQuery · Set in Cormorant Garamond &amp; Jost</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== Bootstrap Toast: thank-you message ===== -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="thanksToast" class="toast" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="8000">
+    <div class="toast-header">
+      <svg class="brand-seal" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="6" fill="#B23A26"/><path d="M5.5 28.5c5.5-7 11.5 3.5 17-3.6" fill="none" stroke="#F5EFE4" stroke-width="1.9" stroke-linecap="round" stroke-dasharray="3 2.7"/><path d="M21.4 23.9 34 8 23.5 25.2a1.3 1.3 0 0 1-2.1-1.3z" fill="#F5EFE4"/><path d="M22.9 23.3 24.4 21.3" stroke="#B23A26" stroke-width="0.8" stroke-linecap="round"/></svg>
+      <strong class="me-auto">Thank you!</strong>
+      <small>Just now</small>
+      <button type="button" class="btn-close btn-close-silk ms-2" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body" id="thanksToastBody">Your gift was recorded.</div>
+  </div>
+</div>
+
+<!-- ===== Scripts (the order matters) =====
+     1. jQuery library: self-hosted, like Bootstrap; must load before any jQuery code
+     2. Bootstrap's JavaScript: carousel, modal, tabs, tooltips and other components
+     3. Our custom jQuery code, kept in its own file -->
+<script src="js/jquery-4.1.0.min.js"></script>
+<script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
